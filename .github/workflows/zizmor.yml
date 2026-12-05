@@ -28,18 +28,22 @@ jobs:
       actions: read
     steps:
       # Block-mode egress control: checkout (github.com), the zizmor
-      # container image (ghcr.io + its backing storage), online audits
-      # and SARIF upload (api.github.com).
+      # container image used by v0.6.x (ghcr.io and its backing storage),
+      # the hash-pinned wheel download used by v0.7+ (pip talks to
+      # pypi.org, then files.pythonhosted.org), online audits, and SARIF
+      # upload (api.github.com).
       - name: Harden runner
         uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
         with:
           egress-policy: block
           allowed-endpoints: >
             api.github.com:443
+            files.pythonhosted.org:443
             ghcr.io:443
             github.com:443
             objects.githubusercontent.com:443
             pkg-containers.githubusercontent.com:443
+            pypi.org:443
             uploads.github.com:443
 
       # Actions pinned to commit SHAs so a compromised tag cannot inject code.

@@ -14,14 +14,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # Block-mode egress control: this job only needs the GitHub API
-      # (advisory database queries), so anything else is refused.
+      # Block-mode egress control. Advisory queries use the GitHub API.
+      # Scorecard lookup calls api.deps.dev when a changed package has no
+      # repository URL, then api.securityscorecards.dev. A blocked deps.dev
+      # fetch throws and fails the job; the scorecard error is caught.
       - name: Harden runner
         uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
         with:
           egress-policy: block
           allowed-endpoints: >
+            api.deps.dev:443
             api.github.com:443
+            api.securityscorecards.dev:443
             github.com:443
 
       # Actions pinned to commit SHAs so a compromised tag cannot inject code.

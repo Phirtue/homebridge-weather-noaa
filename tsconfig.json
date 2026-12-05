@@ -16,7 +16,10 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "declaration": true,
-    "sourceMap": true
+    "sourceMap": true,
+    // TypeScript 6 defaults `types` to []. Without this, @types/node is
+    // installed but Node globals and built-ins are not in the program.
+    "types": ["node"]
   },
   "include": ["src/**/*.ts"]
 }
